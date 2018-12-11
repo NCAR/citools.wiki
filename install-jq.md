@@ -3,8 +3,7 @@ NAME
     install-jq - Install jq
 
 SYNOPSIS
-    install-jq [dest_dir]
-    install-jq -h|--help
+    install-jq [--force] [dest_dir]
     install-jq -h|--help
     install-jq --version
 
@@ -13,7 +12,11 @@ DESCRIPTION
     provided as a command-line argument (default=/usr/local/bin).
     
     The following arguments are currently supported:
-
+    
+    --force
+        If given, the jq will be installed even if it appears to be
+        installed already.
+    
     -h|--help
         Print this help text and exit.
 

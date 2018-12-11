@@ -8,7 +8,7 @@ SYNOPSIS
     truthy --version
 
 DESCRIPTION
-    If the string is false, no, a leading substring of either, regardless
+    If the string is "false", "no", a leading substring of either, regardless
     of case, or if it is empty, return 1 (Bourne shell's concept of false).
     Otherwise, return 0.
     

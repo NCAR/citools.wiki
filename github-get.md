@@ -3,7 +3,7 @@ NAME
     github-get - Submit a GET request to the GitHub API
 
 SYNOPSIS
-    github-get path
+    github-get [--type=<content_type] path
     github-get -h|--help
     github-get --version
 
@@ -19,7 +19,10 @@ DESCRIPTION
     The "path" argument is 
     
     The following arguments are currently supported:
-
+    
+    --type=<content_type>
+        An alternate content type to use (default is application/vnd.github.v3+json)
+    
     -h|--help
         Print this help text and exit.
 

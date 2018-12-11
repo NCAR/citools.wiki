@@ -5,6 +5,7 @@ NAME
 SYNOPSIS
     circle-env env_file
     circle-env
+    circle-env --add|--add-secret <envvars...>
     circle-env -h|--help
     circle-env --version
 
@@ -23,7 +24,10 @@ DESCRIPTION
     circle-* scripts.
     
     The following arguments are currently supported:
-
+    
+    --add <envvars>
+        Add definitions of the named environment variables to the $INIT_RC file.
+    
     -h|--help
         Print this help text and exit.
 
@@ -34,11 +38,6 @@ ENVIRONMENT
     When writing variable definitions, the following environment variables can
     be predefined; their values will be propagated through if set, and
     initialized otherwise:
-    
-    CDIMPL
-        The name of the "deployment service" to use. Default is
-        "cicada". This name must correspond to a script in the
-        $LOCAL_BIN directory. See CDIMPL-README.md.
     
     LOCAL_BIN
         The directory where additional software should be defined for use by
@@ -75,7 +74,7 @@ ENVIRONMENT
     
     CITOOLS_CIRCLE_ENV
         Always set to true by this script.
-    
+        
     INIT_RC
         The name of the file the script writes to. This file should be sourced
         at the start of CircleCI "run" job steps to set environment

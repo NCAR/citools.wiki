@@ -1,25 +1,12 @@
 Welcome to the citools wiki!
 
-Most documents in the wiki are generated automatically when a change is
+Many documents in the wiki are generated automatically when a change is
 committed. These documents are simply snapshots of each script's 
 documentation.
 
 - [build-fsprofile](https://github.com/NCAR/citools/wiki/build-fsprofile) - Recursively collect relevant metadata, checksums
 - [check-base-image](https://github.com/NCAR/citools/wiki/check-base-image) - Docker base image update checker
-- [cicada-bin/cicada-branch-get-last-commit](https://github.com/NCAR/citools/wiki/cicada-branch-get-last-commit) - Get most recent file committed to branch
-- [cicada-bin/cicada-branch-trigger-deploy](https://github.com/NCAR/citools/wiki/cicada-branch-trigger-deploy) - Trigger a deployment in CircleCI
-- [cicada-bin/cicada-client-init](https://github.com/NCAR/citools/wiki/cicada-client-init) - Initialize CICADA in a client workflow
-- [cicada-bin/cicada-clone-branch](https://github.com/NCAR/citools/wiki/cicada-clone-branch) - Do a shallow clone of the given CICADA branch
-- [cicada-bin/cicada-image-get-metadata](https://github.com/NCAR/citools/wiki/cicada-image-get-metadata) - Retrieve an image metadata file
-- [cicada-bin/cicada-image-get-tag](https://github.com/NCAR/citools/wiki/cicada-image-get-tag) - Retrieve the image tag or asset id for a release tag
-- [cicada-bin/cicada-image-register](https://github.com/NCAR/citools/wiki/cicada-image-register) - Register image metadata with CICADA
-- [cicada-bin/cicada-log-deployment](https://github.com/NCAR/citools/wiki/cicada-log-deployment) - Log a successful deployment to CICADA
-- [cicada-bin/cicada-log-read](https://github.com/NCAR/citools/wiki/cicada-log-read) - Read from a CICADA log
-- [cicada-bin/cicada-log-write](https://github.com/NCAR/citools/wiki/cicada-log-write) - Write to a CICADA log
-- [cicada-bin/cicada-register-deployment](https://github.com/NCAR/citools/wiki/cicada-register-deployment) - Register the successful deployment of an image
-- [cicada-bin/cicada-release-check](https://github.com/NCAR/citools/wiki/cicada-release-check) - Validate/fix a GitHub release for CICADA
-- [cicada-bin/cicada-request-approval](https://github.com/NCAR/citools/wiki/cicada-request-approval) - Check with CICADA if an image can be deployed
-- [cicada](https://github.com/NCAR/citools/wiki/cicada) - Adaptor for the CICADA pipeline tools
+- [check-envvars](https://github.com/NCAR/citools/wiki/check-envvars) - Verify that the indicated environment variables are set
 - [circle-build-push](https://github.com/NCAR/citools/wiki/circle-build-push) - Conditionally build, push, and register a docker image
 - [circle-debug-dump](https://github.com/NCAR/citools/wiki/circle-debug-dump) - Dump out environment variables and other info
 - [circle-deploy](https://github.com/NCAR/citools/wiki/circle-deploy) - Tag and push a docker image and notify the CD implementor
@@ -28,8 +15,9 @@ documentation.
 - [circle-install-tools](https://github.com/NCAR/citools/wiki/circle-install-tools) - Install miscellaneous tools for a CircleCI workflow
 - [circle-sim](https://github.com/NCAR/citools/wiki/circle-sim) - Simulate a CircleCI build environment by setting env variables
 - [circle-workspace-init](https://github.com/NCAR/citools/wiki/circle-workspace-init) - Initialize the workspace for a CircleCI workflow
-- [citools-docgen](https://github.com/NCAR/citools/wiki/citools-docgen) - Generate citools documentation
-- [docker-build](https://github.com/NCAR/citools/wiki/docker-build) - Submit a PATCH request to the GitHub API
+- [citools-docgen](https://github.com/NCAR/citools/wiki/citools-docgen) - Generate documentation from --help output
+- [citools](https://github.com/NCAR/citools/wiki/citools) - CITools check script
+- [docker-build](https://github.com/NCAR/citools/wiki/docker-build) - Run "docker build" in two passes to embed metadata
 - [docker-cibuild](https://github.com/NCAR/citools/wiki/docker-cibuild) - Run "docker build" with added labels, produce metadata
 - [docker-get-login](https://github.com/NCAR/citools/wiki/docker-get-login) - Print a command for logging in to a docker registry
 - [docker-pull](https://github.com/NCAR/citools/wiki/docker-pull) - Pull a docker image after authentication as necessary
@@ -41,6 +29,7 @@ documentation.
 - [github-list-tags](https://github.com/NCAR/citools/wiki/github-list-tags) - List all tag references for a GitHub repo
 - [github-patch](https://github.com/NCAR/citools/wiki/github-patch) - Submit a PATCH request to the GitHub API
 - [github-post](https://github.com/NCAR/citools/wiki/github-post) - Submit a POST request to the GitHub API
+- [github-release-util](https://github.com/NCAR/citools/wiki/github-release-util) - Utility for managing GitHub "release" object
 - [install-aws-cli](https://github.com/NCAR/citools/wiki/install-aws-cli) - Install the AWS CLI
 - [install-jq](https://github.com/NCAR/citools/wiki/install-jq) - Install jq
 - [parse-semver](https://github.com/NCAR/citools/wiki/parse-semver) - Parse semantic version strings

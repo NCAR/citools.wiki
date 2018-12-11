@@ -1,6 +1,6 @@
 ```text
 NAME
-    citools-docgen - Generate citools documentation
+    citools-docgen - Generate documentation from --help output
 
 SYNOPSIS
     citools-docgen docdir
@@ -12,6 +12,9 @@ DESCRIPTION
     creates man-like text documents by invoking each script with its --help
     option, and a markdown index file with links to the text documents.
     
+    Other repos that use the same scripting conventions as citools can use
+    this script as well.
+    
     The following arguments are currently supported:
 
     -h|--help
@@ -22,6 +25,11 @@ DESCRIPTION
 
     docdir
         The output directory.
+    
+ENVIRONMENT
+    REPO
+        The owner/repo name of the target script repository. Default is
+        "NCAR/citools".
     
 FILES
     index.md
