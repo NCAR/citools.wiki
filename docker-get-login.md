@@ -11,10 +11,8 @@ DESCRIPTION
     This script prints a "docker login" command that can be used to
     log in to an indicated docker registry.
     
-    If a command-line argument is given, it can be a remote image name
-    or a registry type. Supported registry types are "ecr" and
-    "dockerhub". If no argument is provided on the command line,
-    environment variables are examined to determine the registry type: if
+    If no registry_type or remote_image_name argument is provided on the command
+    line, environment variables are examined to determine the registry type: if
     AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY are set, the default registry
     type is "ecr"; otherwise, if DOCKERHUB_USERNAME and DOCKERHUB_PASSWORD
     are set, the default registry type is "dockerhub".
@@ -30,6 +28,12 @@ DESCRIPTION
     --version
         Print the version number of the script and exit.
 
+    registry_type
+        Either "ecr" or "dockerhub" (upper or lower case).
+    
+    remote_image_name
+        A remote image name.
+    
 ENVIRONMENT
     DOCKERHUB_DOCKER_LOGIN
        If present, a pre-calculated docker login command for dockerhub.

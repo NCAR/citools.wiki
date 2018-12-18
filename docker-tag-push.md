@@ -3,7 +3,7 @@ NAME
     docker-tag-push - Tag and push a docker image
 
 SYNOPSIS
-    docker-tag-push [--semver=<version>] local_image remote_image [tags...]
+    docker-tag-push local_image remote_image [tags...]
     docker-tag-push -h|--help
     docker-tag-push --version
 
@@ -20,12 +20,7 @@ DESCRIPTION
     for logging in to the remote registry.
     
     The following arguments are currently supported:
-    
-    --semver=<version>
-        If included, this adds additional tags. Given a semantic version string
-        of the form "<major>.<minor>.<patch>", the tags "<major>",
-        "<major>.<minor>", and "<major>.<minor>.<patch>" are added.
-    
+
     -h|--help
         Print this help text and exit.
 
@@ -39,6 +34,6 @@ DESCRIPTION
         A remote image name, with or without tags.
     
     [tags]
-        Additional tags.
+        Additional tags. The set of all tags is filtered to remove duplicates.
     
 ```

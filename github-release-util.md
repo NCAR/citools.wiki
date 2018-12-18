@@ -45,11 +45,14 @@ DESCRIPTION
     --upload-asset=<file_name>
         Upload the named file as an asset to the release. The name of the
         asset will be the basename of the file, unless the --asset option
-        is also given,
+        is also given.
     
     --asset
         When used with --upload-asset, the name to assign to the asset,
-        instead of the basename of the uploaded file.
+        instead of the basename of the uploaded file. Note that GitHub has
+        restrictions on asset names and silently maps illegal characters to
+        "." on upload. To be safe, you should only use alphanumerics,
+        "-", "_", and "." in asset names.
     
     --cache=<dir>
         The name of a directory in which release info will be cached. If not
@@ -71,7 +74,11 @@ ENVIRONMENT
     GH_TOKEN
        A GitHub Personal API Token that will be used to authenticate.
     
-    GIT_REPO
+    GH_USER
+       If given, use basic authentication with the given user. Required if
+       GH_TOKEN is not set.
+    
+    GH_REPO
         The target Github username and repository name, with a separating
         "/". If not set, the value is derived using "git config --get
         remote.origin.url"

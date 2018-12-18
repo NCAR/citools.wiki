@@ -26,4 +26,8 @@ ENVIRONMENT
         A GitHub Personal Access Token that allows read access to the target
         repo.
     
+    GH_USER
+       If given, use basic authentication with the given user. Required if
+       GH_TOKEN is not set.
+    
 ```

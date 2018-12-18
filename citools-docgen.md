@@ -3,7 +3,7 @@ NAME
     citools-docgen - Generate documentation from --help output
 
 SYNOPSIS
-    citools-docgen docdir
+    citools-docgen [--bindir=dir] docdir
     citools-docgen -h|--help
     citools-docgen --version
 
@@ -16,7 +16,13 @@ DESCRIPTION
     this script as well.
     
     The following arguments are currently supported:
-
+    
+    --bindir=dir
+        If given, the top-level directory containing the scripts to document.
+        If not given, the top-level directory in the repo is used. If a
+        relative path is provided, it is assumed to relative to the top-level
+        directiry in the repo.
+    
     -h|--help
         Print this help text and exit.
 

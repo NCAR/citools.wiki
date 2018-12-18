@@ -17,6 +17,7 @@ documentation.
 - [docker-build](https://github.com/NCAR/citools/wiki/docker-build) - Run "docker build" in two passes to embed metadata
 - [docker-cibuild](https://github.com/NCAR/citools/wiki/docker-cibuild) - Run "docker build" with added labels, produce metadata
 - [docker-get-login](https://github.com/NCAR/citools/wiki/docker-get-login) - Print a command for logging in to a docker registry
+- [docker-image-name](https://github.com/NCAR/citools/wiki/docker-image-name) - Provide definitions for docker image name components
 - [docker-pull](https://github.com/NCAR/citools/wiki/docker-pull) - Pull a docker image after authentication as necessary
 - [docker-tag-push](https://github.com/NCAR/citools/wiki/docker-tag-push) - Tag and push a docker image
 - [get-git-version](https://github.com/NCAR/citools/wiki/get-git-version) - If in a git repo, show its best semantic version number
@@ -25,7 +26,7 @@ documentation.
 - [github-get](https://github.com/NCAR/citools/wiki/github-get) - Submit a GET request to the GitHub API
 - [github-list-tags](https://github.com/NCAR/citools/wiki/github-list-tags) - List all tag references for a GitHub repo
 - [github-patch](https://github.com/NCAR/citools/wiki/github-patch) - Submit a PATCH request to the GitHub API
-- [github-post](https://github.com/NCAR/citools/wiki/github-post) - Submit a POST request to the GitHub API
+- [github-post](https://github.com/NCAR/citools/wiki/github-post) - Submit a POST or PUT request to the GitHub API
 - [github-release-util](https://github.com/NCAR/citools/wiki/github-release-util) - Utility for managing GitHub "release" object
 - [install-aws-cli](https://github.com/NCAR/citools/wiki/install-aws-cli) - Install the AWS CLI
 - [install-jq](https://github.com/NCAR/citools/wiki/install-jq) - Install jq

@@ -3,7 +3,7 @@ NAME
     parse-semver - Parse semantic version strings
 
 SYNOPSIS
-    parse-semver [-n] [-p] [-m] [-i] version_str
+    parse-semver [-i] [-n] [-p] [-m] [-v] version_str
     parse-semver -h|--help
     parse-semver --version
 
@@ -18,6 +18,9 @@ DESCRIPTION
     
     The following arguments are currently supported:
     
+    -i
+        Print the input string (if it is valid).
+    
     -n
         Print the numeric component (major.minor.patch).
     
@@ -27,8 +30,8 @@ DESCRIPTION
     -m
         Print the metadata component, with its leading "+".
     
-    -i
-        Print the input string (if it is valid).
+    -v
+        Print major.minor.patch, major.minor, and major as separate string.
     
     When more than one of the -n, -p, -m options are given, the components
     are printed consecutively with no intervening spaces. For example,
@@ -37,6 +40,9 @@ DESCRIPTION
     
     If -i is given along with -n, -p, or -m, its value is always written
     before the other components and separated from them by a space.
+    
+    If -v is given along with -n, -p, or -m, its value is always written
+    after the other components and separated from them by a space.
     
     -h|--help
         Print this help text and exit.

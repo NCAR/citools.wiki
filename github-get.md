@@ -22,6 +22,8 @@ DESCRIPTION
     
     --type=<content_type>
         An alternate content type to use (default is application/vnd.github.v3+json)
+        Use basic authentication with the given user. Required if the GH_TOKEN
+        environment variable is not set.
     
     -h|--help
         Print this help text and exit.
@@ -38,6 +40,10 @@ ENVIRONMENT
        If not given, https://api.github.com is used.
     
     GH_TOKEN
-       A GitHub Personal API Token that will be used to authenticate.
+       If given, a GitHub Personal API Token that will be used to authenticate.
+    
+    GH_USER
+       If given, use basic authentication with the given user. Required if
+       GH_TOKEN is not set.
     
 ```
