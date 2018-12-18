@@ -3,6 +3,7 @@ NAME
     github-release-util - Utility for managing GitHub "release" object
 
 SYNOPSIS
+    github-release-util --create-release
     github-release-util --download-asset=<regex> [--cache=<dir>] [<release_tag>]
     github-release-util --get-releases [--cache=<dir>]
     github-release-util --get-release [--cache=<dir>] [<release_tag>]
@@ -17,6 +18,12 @@ DESCRIPTION
     This script supports various operations on GitHub "release" objects.
     
     The following arguments are currently supported:
+    
+    --create-release
+        Create a release using a JSON object read from standard input. 
+        The object should contain the following members: tag_name,
+        target_commitish, name, body, draft, and prerelease. Any other members
+        are ignored.
     
     --download-asset=<regex>
         Download the indicated asset; select the first asset with a name
