@@ -1,9 +1,9 @@
 ```text
 NAME
-    docker-tag-push - Tag and push a docker image
+    docker-tag-push - Tag and optionally push a docker image
 
 SYNOPSIS
-    docker-tag-push local_image remote_image [tags...]
+    docker-tag-push [--push] local_image remote_image [tags...]
     docker-tag-push -h|--help
     docker-tag-push --version
 

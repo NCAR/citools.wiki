@@ -1,99 +1,69 @@
 ```text
 NAME
-    docker-cibuild - Run "docker build" with added labels, produce metadata
+    docker-cibuild - Run "docker build" in two passes to extract/embed metadata
 
 SYNOPSIS
-    docker-cibuild [--metadata=<metadata_file>] [--image-name=<image_name>]
-                    [--source-version=<src_vers>]
-                    [--image-qualifier=<img_qual>] <BUILD_OPTS>
+    docker-cibuild <build_opts>
     docker-cibuild -h|--help
     docker-cibuild --version
 
 DESCRIPTION
-    This script runs "docker build", adds some useful labels, and applies a
-    unique tag to the resulting image. It also captures the build output,
-    extracts data from it, supplements it with information from "docker
-    inspect" and various git commands, and writes this metadata to a file.
+    Run "docker build" in two passes: the output from the first pass is
+    captured and information about the base image is extracted from it. 
+    Additional information about the git release is also collected. In the
+    second pass, the collected metadata is added to the new image using labels.
+    Image caching is always enabled in the second pass to speed up the build
+    and to force the second image to match the first. A unique tag is generated
+    and assigned to the final image.
     
-    Note that this will not work if the -q|--quiet option to "docker
-    build" is given.
+    The following metadata attributes are added to the image using labels:
+      base_digest             Digest of the base image
+      base_git_remote_origin  Github repo url for the base image, if the
+                               base image was built by this script
+      base_git_repo           Git username/reponame of the github repo for the
+                               base image, if the base image was built by this
+                               script.
+      base_tag                Full "tagged" name of the base image
+      git_branch              Git branch
+      git_remote_origin       Git remote origin url
+      git_repo                Git username/reponame from the remote origin url
+      git_revision_sha1       Git revision sha1 of most recent commit
+      image_name              Image name
+      image_path              The registry/repo/name for the image; if the
+                              registry is the default docker registry, it is
+                              omitted. If a ":<tag>" or "@<digest>" is
+                              appended, the name should usable in a docker
+                              "pull" command.
+      image_qualifier         Image qualifier string.
+      image_registry          Docker image registry
+      image_repo              Docker image repository
+      prerelease              The "prerelease" tag, if set.
+      source_version          <major>.<minor>.<patch> for the source release
+                               
+    The "source_version" and "image_qualifier" are derived from the most
+    recent semver git tag. If the current revision is tagged with a semantic
+    version, that tag is used, otherwise the most recent tag is used after
+    incrementing the patch number (see the "get-git-version" script). The
+    source_version is the major.minor.patch semver component, and the
+    image_qualifier is the metadata semver component without its leading
+    "+".
     
-    The following arguments are automatically passed to "docker build" in
-    addition to any provided arguments:
-        --label git.remote.origin=<github_repo_url>
-        --label git.revision.sha1=<git_commit_hash>
-        --label image.registry=<image_registry>
-        --label image.repo=<image_repo>
-        --label image.name=<tagless_name>    # see --image-name
-        --label image.qualifier=<img_qual>   # see --image-qualifier
-        --label source.version=<src_vers>    # see --source-version
+    The "image_registry", "image_repo", "image_name" and "image_path"
+    values are obtained using the "docker-image-name" script.
     
-    Metadata is in JSON format as <parameter>:<value> entries, in the
-    given order:
-    
-      Parameter          Value
-      ---------          -----
-      metadata_version   The version of the metadata format; current value is
-                         "1.0.0".
-      remote_origin      The github repo URL
-      git_repo           The username and repo name of the github repo, with
-                          a separating "/".
-      revision_sha1      The full sha1 hash of the current git revision
-      source_version     The source version (see --source-version=<src_vers>)
-      image_created      The ISO8601 UTC creation time of the image
-                         (nanosecond resolution)
-      image_digest       The digest of the image (with leading "sha256:")
-      image_id           The first 12 characters of the image digest
-      image_registry     The name of the target docker registry.
-      image_repo         The name of the target docker repository.
-      image_name         The name of the image.
-      image_qualifier    The image qualifier (see --image-qualifier=<img_qual>)
-      image_tag          The unique tag assigned to the image by this script;
-                         it has the form
-                             <source_version>-<ctime>[-<image_qualifier>]    
-                         where <ctime> is a compact form of the image creation
-                         time.
-      base_tag           The full (pullable) "tag name" of the base image
-      base_digest        The full (pullable) "digest name" of the base image
-      base_remote_origin The github repo url for the base image, if the base
-                         image was built by this script.
-      base_git_repo      The username and repo name of the github repo for the
-                         base image, with a separating "/"; only available
-                         if the base image was built by this script.
-    
-    The "image_registry", "image_repo", and "image_name" are assigned
-    defaults using the docker-image-name script.
-    
-    The basename of the metadata file is the image name.
-    
-    The image is tagged as <image_name>:<image_tag>.
+    The unique tag assigned to the image is a semantic version string of the
+    form
+      <source_version>-<timestamp>.<revision>.<image_qualifier>
+    where <source_version> and <image_qualifier> match the respective labels,
+    <timestamp> is a compact version of the UTC image creation timestamp, and
+    <revision> is the abbreviated git revision hash. If the <image_qualifier>
+    label is empty, the tag is of the form
+      <source_version>-<timestamp>.<revision>
     
     The following arguments are currently supported:
     
-    --metadata=<metadata_file>
-        If given, the name of a local file into which the image metadata
-        should be written. If not given, "./<image_name>:<image_tag>" is used.
-    
-    --image-name=<image_name>
-        The name of the docker image (without registry or repository components).
-        This is required if the IMAGE_NAME environment variable is not set.
-    
-    --source-version=<src_vers>
-        The version number of the source revision. By convention, this is a
-        normal semantic version string, without a prerelease or metadata parts.
-        It will form part of the unique docker tag for the image, so it must
-        consist of legal tag characters. This is required if the SOURCE_VERSION
-        environment variable is not set.
-    
-    --image-qualifier=<img_qual>
-        If given, a string that distinguishes the image from other images, or
-        provides build metadata. It will form part of the unique docker tag for
-        the image, so it must consist of legal tag characters. If not given,
-        the IMAGE_QUALIFIER environment variable is used.
-    
-    <BUILD_OPTS>
-        "docker build" options, which are passed through. Including
-        -q|--quiet will cause an error.
+    <build_opts>
+        All options are passed verbatim to "docker build".
     
     -h|--help
         Print this help text and exit.
@@ -101,13 +71,4 @@ DESCRIPTION
     --version
         Print the version number of the script and exit.
 
-ENVIRONMENT
-    IMAGE_QUALIFIER
-        The default for the --image-qualifier argument.
-    
-    SOURCE_VERSION
-        The default for the --source-version argument. If not set, the script
-        attempts to extract a version string from the RELEASE_TAG and
-        CIRCLE_TAG environment variables.
-    
 ```

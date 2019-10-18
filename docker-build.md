@@ -23,8 +23,6 @@ Options:
       --cache-from strings      Images to consider as cache sources
       --cgroup-parent string    Optional parent cgroup for the container
       --compress                Compress the build context using gzip
-      --console                 Show console output (with buildkit only)
-                                (true, false, auto) (default auto)
       --cpu-period int          Limit the CPU CFS (Completely Fair
                                 Scheduler) period
       --cpu-quota int           Limit the CPU CFS (Completely Fair
