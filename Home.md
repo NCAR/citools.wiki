@@ -6,6 +6,7 @@ documentation.
 
 - [aws](https://github.com/NCAR/citools/wiki/aws) - Wrapper script for ncar/aws-cli docker container
 - [build-fsprofile](https://github.com/NCAR/citools/wiki/build-fsprofile) - Recursively collect relevant metadata, checksums
+- [buildinfo](https://github.com/NCAR/citools/wiki/buildinfo) - Collect container build information
 - [check-base-image](https://github.com/NCAR/citools/wiki/check-base-image) - Docker base image update checker
 - [check-envvars](https://github.com/NCAR/citools/wiki/check-envvars) - Verify that the indicated environment variables are set
 - [circle-debug-dump](https://github.com/NCAR/citools/wiki/circle-debug-dump) - Dump out environment variables and other info
@@ -38,7 +39,13 @@ documentation.
 - [install-aws-cli](https://github.com/NCAR/citools/wiki/install-aws-cli) - Install the AWS CLI
 - [install-jq](https://github.com/NCAR/citools/wiki/install-jq) - Install jq
 - [parse-semver](https://github.com/NCAR/citools/wiki/parse-semver) - Parse semantic version strings
-- [sw-manifest](https://github.com/NCAR/citools/wiki/sw-manifest) - Print a list of installed software on a linux host
+- [testlib/FAILURE](https://github.com/NCAR/citools/wiki/FAILURE) - ?
+- [testlib/RUN](https://github.com/NCAR/citools/wiki/RUN) - ?
+- [testlib/SUCCESS](https://github.com/NCAR/citools/wiki/SUCCESS) - ?
+- [testlib/fileEquals](https://github.com/NCAR/citools/wiki/fileEquals) - Check if two files contain exactly the same data
+- [testlib/gotExpectedOutput](https://github.com/NCAR/citools/wiki/gotExpectedOutput) - Check if $OUT file contains given string
+- [testlib/noOutput](https://github.com/NCAR/citools/wiki/noOutput) - Check if $OUT file is empty
+- [testlib/report-message](https://github.com/NCAR/citools/wiki/report-message) - ?
 - [truthy](https://github.com/NCAR/citools/wiki/truthy) - Return 1 if the string looks false, 0 otherwise
 - [vecho](https://github.com/NCAR/citools/wiki/vecho) - Verbose-mode echo to stderr
 - [versions](https://github.com/NCAR/citools/wiki/versions) - Version strings lister
