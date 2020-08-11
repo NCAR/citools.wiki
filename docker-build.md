@@ -1,23 +1,25 @@
 ```text
+NAME
+    docker-build - Run "docker build" in two passes to embed metadata
 
-Usage: docker-build [OPTIONS] PATH | URL | -
+SYNOPSIS
+    docker-build -h|--help
+    docker-build  [OPTIONS] PATH | URL | -
 
-Run "docker build" in two passes: the first pass caches the base image and
-all layers defined by the Dockerfile. Information about the base image is
-extracted from the built image, and if there is a .git directory, information
-about the release is gathered. The second pass uses this information to
-supplement the final image with the following labels:
-  base.digest       - the base image digest
-  base.tag          - the base image tag
-  git.remote.origin - the url of the git remote origin (e.g. git remote repo)
-  git.commit.sha1   - the sha1 of the latest commit
+DESCRIPTION
+    Run "docker build" in two passes: the first pass caches the base image
+    and all layers defined by the Dockerfile. Information about the base image
+    is extracted from the built image, and if there is a .git directory,
+    information about the release is gathered. The second pass uses this
+    information to supplement the final image with the following labels:
+      base.digest       - the base image digest
+      base.tag          - the base image tag
+      git.remote.origin - the url of the git remote origin (e.g. git remote
+                          repo)
+      git.commit.sha1   - the sha1 of the latest commit
 
+    The following options are passed to "docker build":
 
-Usage:	docker build [OPTIONS] PATH | URL | -
-
-Build an image from a Dockerfile
-
-Options:
       --add-host list           Add a custom host-to-IP mapping (host:ip)
       --build-arg list          Set build-time variables
       --cache-from strings      Images to consider as cache sources
