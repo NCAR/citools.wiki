@@ -1,7 +1,7 @@
 Welcome to the citools wiki!
 
 Many documents in the wiki are generated automatically when a change is
-committed. These documents are simply snapshots of each script's 
+committed. These documents are simply snapshots of each script's `--help`
 documentation.
 
 - [build-fsprofile](https://github.com/NCAR/citools/wiki/build-fsprofile) - Recursively collect relevant metadata, checksums
