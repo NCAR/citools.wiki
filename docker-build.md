@@ -43,18 +43,29 @@ Options:
       --network string          Set the networking mode for the RUN
                                 instructions during build (default "default")
       --no-cache                Do not use cache when building the image
+  -o, --output stringArray      Output destination (format:
+                                type=local,dest=path)
       --platform string         Set platform if server is multi-platform
                                 capable
+      --progress string         Set type of progress output (auto, plain,
+                                tty). Use plain to show container output
+                                (default "auto")
       --pull                    Always attempt to pull a newer version of
                                 the image
   -q, --quiet                   Suppress the build output and print image
                                 ID on success
       --rm                      Remove intermediate containers after a
                                 successful build (default true)
+      --secret stringArray      Secret file to expose to the build (only
+                                if BuildKit enabled):
+                                id=mysecret,src=/local/secret
       --security-opt strings    Security options
       --shm-size bytes          Size of /dev/shm
       --squash                  Squash newly built layers into a single
                                 new layer
+      --ssh stringArray         SSH agent socket or keys to expose to the
+                                build (only if BuildKit enabled) (format:
+                                default|<id>[=<socket>|<key>[,<key>]])
       --stream                  Stream attaches to server to negotiate
                                 build context
   -t, --tag list                Name and optionally a tag in the

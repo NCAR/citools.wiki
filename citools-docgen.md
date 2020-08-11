@@ -15,6 +15,9 @@ DESCRIPTION
     Other repos that use the same scripting conventions as citools can use
     this script as well.
     
+    To help identify script files, citools-docgen assumes that all supported scripts
+    contain a line starting with "PROG=" or "$PROG =".
+    
     The following arguments are currently supported:
     
     --bindir=dir
