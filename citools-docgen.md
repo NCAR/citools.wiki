@@ -13,10 +13,14 @@ DESCRIPTION
     option, and a markdown index file with links to the text documents.
     
     Other repos that use the same scripting conventions as citools can use
-    this script as well.
+    this script as well. For acceptable results, the --help option should
+    output plain text in man-page-like form. In particular, the first line
+    of --help should start with "NAME", and the second line should be of
+    the form
+      <progname> - <description>
     
-    Repos that use CircleCI to automate builds can add the following code to their
-    config.yml configuration file:
+    Repos that use CircleCI to automate builds can add the following code to
+    their config.yml configuration file:
     
           - run:
               name: "Generate documentation"
