@@ -12,7 +12,8 @@ DESCRIPTION
     
     --bindir=dir
         If given, the top-level directory containing the scripts to document.
-        If not given, the top-level directory in the repo is used. If a
+        If not given, the top-level directory in the repo is used if a list of
+        scripts is not provided via the DOCGEN_PROGS environment variable. If a
         relative path is provided, it is assumed to relative to the top-level
         directory in the repo.
     
@@ -26,6 +27,12 @@ DESCRIPTION
         The output directory.
     
 ENVIRONMENT
+    DOCGEN_PROGS
+        If set, a whitespace-separated list of programs with a --help option
+        that should be used to generate documentation. If not set, scripts
+        under the --bindir directory containing a line starting with "PROG="
+        or "$PROG =" are used.
+    
     REPO
         The owner/repo name of the target script repository. Default is
         "NCAR/citools".
